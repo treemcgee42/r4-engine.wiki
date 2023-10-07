@@ -1,0 +1,4 @@
+The term "renderpass" is used is many different contexts. Our definition is based on how the term is used in Vulkan:
+> A renderpass is a collection of rendering operations which produce a framebuffer.
+
+A framebuffer is a collection of _attachments_, which are closer to our intuition of an "image". For example, a framebuffer with just a single _color_ attachment is essentially a color image. The abstraction exists because framebuffers can have multiple attachments; for instance, both a color and _depth_ attachment. Having a depth attachment will allow the renderer to figure out which objects are "in front" of others, independent of the order in which those objects were drawn.
