@@ -1,4 +1,4 @@
-## Motivation
+# Motivation
 
 Having a custom command buffer has advantages beyond abstracting away API details (for example, Vulkan's command buffer). Importantly, it allows us to analyze and optimize the ordering of commands. To a user of the low-level renderer, the benefit of this will not be so apparent. 
 
@@ -27,8 +27,8 @@ But we want to be able to analyze the draw requests from the user and actually s
 4. Draw `object2`.
 One can imagine the benefits of doing this become more pronounced in a scene with many more objects.
 
-## Optimizations
+# Optimizations
 
-### Pipeline and draw call batching
+## Pipeline and draw call batching
 
 There is a command to bind a pipeline, followed by draw calls with respect to that pipeline. Try to bind a particular pipeline only once. Within that pipeline, try to combine vertex buffers etc. and dispatch a single draw call.
