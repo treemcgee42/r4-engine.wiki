@@ -46,6 +46,21 @@ In order to let the user pass around this data,
 for example to indicate a dependency,
 the still must hold a handle to the data they expect to be created.
 
+## Synchronization
+
+### Single-attachment subpass chains
+
+Consider the following basic situation:
+- `rp1` produces texture `t1` which is `rp2` depends on.
+
+We can encapsulate this in a single Vulkan renderpass with two subpasses. We will need to create an intermediate image for `rp1` to render to and `rp2` to read from.
+
+But this same logic works for "chains" of dependencies:
+- `rp1` produces `t1`, which `rp2` depends on to produce `t2`, ..., which `rpn` depends on to produce `tn`.
+
+We can represent this in a single Vulkan renderpass with `n` subpasses. In this particular setup, we still only need to color attachments:
+`rpi` targets `a1`, which `rp_iplus1` depends on to produce `a2`, which `rp_iplus2` depends on to produce `a1`, etc.
+
 ## Caching
 
 Initially, the engine needs to go through the command buffer and determine all the renderpasses in use. It then constructs the render graph and all associated resources, before executing.
