@@ -70,3 +70,10 @@ For the most part, we can reuse the rendergraph between frames. There are a few 
 - Window resize. Renderpasses and framebuffers need to be recreated, but synchronization objects do not. 
 
 But assuming the same renderpasses are used in the next frame, we can read the next frame's renderpasses and compare it to the current rendergraph's renderpasses. If they are the same, we don't need to 
+
+# Resources
+
+A resource is "something" produced by a (virtual) renderpass. These are the possibilities:
+- `attachment`
+- `texture`
+- `buffer`
