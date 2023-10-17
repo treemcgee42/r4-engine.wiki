@@ -1,0 +1,34 @@
+= Feature overview
+
+[cols="2a,1a", options="header"]
+|===
+| Feature | Status
+
+| <<f1, Multiple renderpasses writing to same texture>> 
+| Unimplemented 
+
+|===
+
+[[f1]]
+== Multiple renderpasses writing to same texture
+
+Suppose two virtual renderpasses are producing the same resource. For instance, one renderpass
+is drawing a scene to the window while another is drawing a UI on top of that scene (also to the 
+window). For this to be well-defined, there must be a dependency between the two, say `rp1` happens 
+first and then `rp2`.
+
+*Color attachment*
+
+If this shared target is a color attachment, 
+then must set the following fields when defining the attachment upon Vulkan renderpass creation:
+
+- `loadOp`: 
+the very first renderpass must clear by setting `VK_ATTACHMENT_LOAD_OP_CLEAR`. 
+All subsequent renderpasses must load the previous values by setting `VK_ATTACHMENT_LOAD_OP_LOAD`.
+- `initialLayout`:
+the very first renderpass must use `VK_IMAGE_LAYOUT_UNDEFINED`.
+All subsequent renderpasses must use `VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL` 
+since they are loading the results from a previous renderpass.
+- `finalLayout`: the very last renderpass must use `VK_IMAGE_LAYOUT_PRESENT_SRC_KHR`.
+All previous renderpasses should use `VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL`.
+
