@@ -2,5 +2,6 @@
 
 r4 takes a disciplined approach to layered architecture. Each layer is effectively defined using the previous layer. For example:
 
-- `r4.rendering.l1`: implemented using raw Vulkan calls. The functions it exposes are still quite verbose, being basically Vulkan with sensible groupings of objects and default parameters.
+- `r4.rendering.l0`: essentially a wrapper around libraries like Vulkan and GLFW, with opinionated defaults in some places.
+- `r4.rendering.l1`: the functions it exposes are still quite verbose, being basically Vulkan with sensible groupings of objects and default parameters.
 - `r4.rendering.l2`: 
