@@ -5,4 +5,16 @@
 === What is an ECS?
 
 ECS stands for "entity component system". Functionally,
-- _entities_
+
+- _entities_ are things that are acted upon. 
+They identify things like scene objects, players, items, etc. 
+We say they "identify" because they do not actually store the data associated with these things.
+- _components_ are data associated with entities.
+For example, a player may have "position" and "health" components.
+In particular, a single entity may be associated with several components.
+- _systems_ are the logic that acts on entities' components.
+For example, a physics system might iterate over all entities with a position component,
+retrieve that position component, and modify it. 
+All within a single frame.
+
+
