@@ -100,6 +100,10 @@ Any struct can be registered as a component.
 Each component has a component array.
 
 ```zig
+const TypeErasedComponentArray = struct {
+    component_array_ptr: *anyopaque,
+}
+
 fn ComponentArray(ty: comptime Type) Type {
     return struct {
         components: std.ArrayList(ty),
@@ -114,7 +118,7 @@ associating a component name to an array of items of that type. 
 
 ```zig
 const ComponentManager = struct {
-    component_arrays: Map<key_type = Type, value_type = ComponentArray(Type)>,
+    component_arrays: std.AutoHashMap<Type, TypeErasedComponentArray>,
 
     fn register_component_ct(
         self: *ComponentArray,
@@ -131,6 +135,10 @@ const ComponentManager = struct {
     }
 };
 ```
+
+== Systems
+
+t
 
 == Interlink
 
