@@ -45,9 +45,92 @@ add a new component type,
 change which components an existing entity has,
 etc.
 
+== Overarching principles
+
+=== Compile-time vs. runtime
+
+There are two ways an ECS can be used:
+
+- _compile-time_: the user utilizes the ECS as a code library and compiles their code.
+For example, the user is creating a game and compiling their game code before running it.
+- _runtime_: the user utilizes the ECS through a script or GUI.
+
+Since the ECS is written in a statically-typed language, 
+runtime functionality will come at the cost of typing.
+In a compile-time setting, 
+retrieving a component array is a function that could look like this:
+
+```zig
+fn get_component_array(
+    self: *ComponentManager, 
+    component_ty: Type,
+) ComponentArray(component_ty) {
+    // ...
+}
+```
+
+It is generic, but since all calls to it will be compiled, 
+the compiler can resolve `component_ty`.
+Contrast this with what a runtime version of this function could look like:
+
+```zig
+fn get_component_array(
+    self: *ComponentManager, 
+    component_name: []const u8,
+) *anyopaque {
+    // ...
+}
+```
+
+It's then the responsibility of the caller to interpret (dynamically cast)
+the type-erased return value to an array of the correct type.
+
+It is worth noting that a robust scripting system or GUI 
+could abstract away some of the drawbacks of the runtime version, 
+perhaps by presenting a more dynamic type system
+or performing some sort of recompilation.
+
 == Entities
 
-j
+TODO
+
+== Components
+
+Any struct can be registered as a component. 
+Each component has a component array.
+
+```zig
+fn ComponentArray(ty: comptime Type) Type {
+    return struct {
+        components: std.ArrayList(ty),
+    };
+}
+```
+
+The manager is responsible for managing the component types currently in use 
+(hence it is responsible for the component arrays).
+Intuitively, this could be something like a hashmap 
+associating a component name to an array of items of that type. 
+
+```zig
+const ComponentManager = struct {
+    component_arrays: Map<key_type = Type, value_type = ComponentArray(Type)>,
+
+    fn register_component_ct(
+        self: *ComponentArray,
+        component_ty: Type,
+    ) !void {
+        // ...
+    }
+
+    fn get_component_array_ct(
+        self: *ComponentManager, 
+        component_ty: Type,
+    ) !ComponentArray(component_ty) {
+        // ...
+    }
+};
+```
 
 == Interlink
 
