@@ -45,4 +45,11 @@ add a new component type,
 change which components an existing entity has,
 etc.
 
+== Entities
 
+j
+
+== Interlink
+
+We will now discuss how entites, components, and systems can be aware of each other
+and propagate updates.
