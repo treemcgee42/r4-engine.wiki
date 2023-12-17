@@ -17,4 +17,32 @@ For example, a physics system might iterate over all entities with a position co
 retrieve that position component, and modify it. 
 All within a single frame.
 
+=== How is it implemented?
+
+At a high level:
+
+- Entities are represented by a unique id, say an integer.
+- Components are like structs of data.
+They are stored in arrays, with an array for each component type. 
+For example, there could be an array solely responsible for storing 
+all the health components for all entities (that have one).
+- Systems are like functions that can be called every frame,
+or whenever an update is required. 
+Given a list of entities to update,
+they will iterate over that list,
+retrieving the relevant components for each entity,
+and modify them in some way.
+
+What we are dancing around here is the fact that
+all three of these things need to be aware of each other.
+
+- Entities need to know what components it has and where they are located.
+- Systems need to know which entities it should update.
+
+This problem only becomes more apparent when we consider things like how 
+we might create a new entity,
+add a new component type,
+change which components an existing entity has,
+etc.
+
 
